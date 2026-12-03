@@ -461,9 +461,13 @@ const RULES=[
  {roots:["Uy hayvonlar uchun","Uy hayvonlari uchun"],subs:["Mushuk va itlar ozuqasi","Uy hayvonlar uchun"],rx:SUB_PROFILES[40].prodRx}
 ];
 
+/* Normalize all Uzbek apostrophe variants (‘ ’ ʻ ʼ ` ´) to standard ASCII ' so categories never duplicate */
+const normAp=str=>String(str||'').replace(/[‘’ʻʼ`´]/g,"'").replace(/\s+/g,' ').trim();
+const normKey=str=>normAp(str).toLowerCase();
+
 /* Resolve the best matching subcategory that actually exists in the store DB (or create under matching root). */
 function pickCategory(name,cats){
- const s=String(name||'').trim();
+ const s=normAp(name);
  if(!s)return null;
 
  const subCats=cats.filter(c=>c.parent);
@@ -471,8 +475,8 @@ function pickCategory(name,cats){
  const byLower=new Map();
  const subsByParent=new Map();
  for(const c of cats){
-  byLower.set(c.name.toLowerCase(),c);
-  if(c.name_ru)byLower.set(c.name_ru.toLowerCase(),c);
+  byLower.set(normKey(c.name),c);
+  if(c.name_ru)byLower.set(normKey(c.name_ru),c);
   if(c.parent){
    if(!subsByParent.has(c.parent))subsByParent.set(c.parent,[]);
    subsByParent.get(c.parent).push(c);
@@ -484,9 +488,9 @@ function pickCategory(name,cats){
  for(const prof of SUB_PROFILES){
   if(!prof.prodRx.test(s))continue;
   for(const sc of subCats){
-   const subTxt=`${sc.name} ${sc.name_ru||''}`;
-   const parObj=byLower.get(String(sc.parent||'').toLowerCase());
-   const parTxt=`${sc.parent||''} ${parObj?.name_ru||''}`;
+   const subTxt=normAp(`${sc.name} ${sc.name_ru||''}`);
+   const parObj=byLower.get(normKey(sc.parent||''));
+   const parTxt=normAp(`${sc.parent||''} ${parObj?.name_ru||''}`);
    const catHit=prof.catRx.test(subTxt);
    const rootHit=prof.rootRx.test(parTxt)||prof.rootRx.test(subTxt);
    if(catHit&&rootHit){
@@ -503,12 +507,12 @@ function pickCategory(name,cats){
  // STEP 2: If a root exists in the DB and has children, check if any profile matches that root
  for(const prof of SUB_PROFILES){
   if(!prof.prodRx.test(s))continue;
-  const rHit=rootCats.find(r=>prof.rootRx.test(`${r.name} ${r.name_ru||''}`));
+  const rHit=rootCats.find(r=>prof.rootRx.test(normAp(`${r.name} ${r.name_ru||''}`)));
   if(rHit){
    const kids=subsByParent.get(rHit.name)||[];
-   // Pick child whose name matches catRx, or generic child whose name equals root name
-   const kMatch=kids.find(k=>prof.catRx.test(`${k.name} ${k.name_ru||''}`));
+   const kMatch=kids.find(k=>prof.catRx.test(normAp(`${k.name} ${k.name_ru||''}`)));
    if(kMatch)return {category:kMatch.name,parent:rHit.name,created:false};
+   if(kids.length>0)return {category:kids[0].name,parent:rHit.name,created:false};
   }
  }
 
@@ -516,27 +520,25 @@ function pickCategory(name,cats){
  for(const rule of RULES){
   if(!rule.rx.test(s))continue;
   for(const sub of rule.subs){
-   const hit=byLower.get(sub.toLowerCase());
+   const hit=byLower.get(normKey(sub));
    if(hit&&hit.parent)return {category:hit.name,parent:hit.parent,created:false};
   }
   let rootCat=null;
   for(const r of rule.roots){
-   const hit=byLower.get(r.toLowerCase());
+   const hit=byLower.get(normKey(r));
    if(hit&&!hit.parent){rootCat=hit;break}
-   // Fuzzy root lookup
-   const w=r.toLowerCase().split(/[\s,-]+/)[0];
-   const fz=rootCats.find(rc=>rc.name.toLowerCase().includes(w)||(rc.name_ru||'').toLowerCase().includes(w));
+   const w=normKey(r).split(/[\s,-]+/)[0];
+   const fz=rootCats.find(rc=>normKey(rc.name).includes(w)||normKey(rc.name_ru||'').includes(w));
    if(fz){rootCat=fz;break}
   }
   if(rootCat){
    const kids=subsByParent.get(rootCat.name)||[];
    for(const sub of rule.subs){
-    const w=sub.toLowerCase().split(/\s+/)[0];
-    const kHit=kids.find(k=>k.name.toLowerCase().includes(w)||(k.name_ru||'').toLowerCase().includes(w));
+    const w=normKey(sub).split(/\s+/)[0];
+    const kHit=kids.find(k=>normKey(k.name).includes(w)||normKey(k.name_ru||'').includes(w));
     if(kHit)return {category:kHit.name,parent:rootCat.name,created:false};
    }
-   // If root only has 1 child, put it there; otherwise create the canonical subcategory under this root
-   if(kids.length===1)return {category:kids[0].name,parent:rootCat.name,created:false};
+   if(kids.length>0)return {category:kids[0].name,parent:rootCat.name,created:false};
    return {category:rule.subs[0],parent:rootCat.name,createSub:true};
   }
   return {category:rule.subs[0],parent:rule.roots[0],createRoot:true,createSub:true};
@@ -556,6 +558,35 @@ async function autoOrganize(actorId,opts={}){
  const minWeightSum=Math.max(1000,Math.round(Number(opts.minWeightSum)||30000));
  const onlyUnassigned=opts.onlyUnassigned===true;
  const activateSetup=opts.activateSetup===true;
+ // Step 0: Merge duplicate root categories that differ only by apostrophe / spacing / case (e.g. "Ro‘zg‘or buyumlari" vs "Ro'zg'or buyumlari")
+ let initCats=(await q('select * from categories order by sort,id')).rows;
+ const rootGroups=new Map();
+ for(const c of initCats.filter(x=>!x.parent)){
+  const k=normKey(c.name);
+  if(!rootGroups.has(k))rootGroups.set(k,[]);
+  rootGroups.get(k).push(c);
+ }
+ for(const [,grp] of rootGroups){
+  if(grp.length<2)continue;
+  // Keep the root that has the MOST subcategories (or earliest id)
+  grp.sort((a,b)=>{
+   const ka=initCats.filter(x=>x.parent===a.name).length;
+   const kb=initCats.filter(x=>x.parent===b.name).length;
+   return (kb-ka)||(a.id-b.id);
+  });
+  const keep=grp[0];
+  let nextSort=Math.max(0,...initCats.filter(x=>x.parent===keep.name).map(x=>Number(x.sort)||0));
+  for(const dup of grp.slice(1)){
+   const dupKids=initCats.filter(x=>x.parent===dup.name);
+   for(const dk of dupKids){
+    nextSort++;
+    await q('update categories set parent=$1,sort=$2 where name=$3',[keep.name,nextSort,dk.name]);
+   }
+   await q('update products set category=$1 where category=$2',[keep.name,dup.name]);
+   await q('delete from categories where name=$1',[dup.name]);
+  }
+ }
+
  const cats=(await q('select * from categories order by sort,id')).rows;
  const catNames=new Set(cats.map(c=>c.name));
  const rootSet=new Set(cats.filter(c=>!c.parent).map(c=>c.name));
