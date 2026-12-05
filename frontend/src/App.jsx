@@ -257,7 +257,7 @@ const useLang=()=>{
 const ST={new:['Yangi','blue'],accepted:['Qabul qilindi','indigo'],awaiting_confirm:['Tasdiq kutilmoqda','amber'],sub_pending:["Almashtirish tasdig'i kutilmoqda",'amber'],age_check:["Yosh tasdig'i kutilmoqda",'amber'],preparing:["Yig'ilmoqda",'amber'],ready:['Tayyor','green'],completed:['Yakunlandi','gray'],cancelled:['Bekor qilingan','red']}
 const NEXT={new:[['accepted','Qabul']],accepted:[['preparing',"Yig'ish"]],preparing:[['ready','Tayyor']],ready:[['completed','Topshirildi']]}
 const EMO={"Sut mahsulotlari":'🥛',"Go'sht va kolbasa":'🥩',"Non mahsulotlari":'🍞',Ichimliklar:'🥤',Shirinliklar:'🍫',Bakaleya:'🌾',"Maishiy kimyo":'🧴',"Meva-sabzavot":'🍎',"Taom mahsulotlari":'🍲',Boshqa:'🛒'}
-const CAT_BG=["#EFF6FF","#FFF1F2","#FEFCE8","#ECFEFF","#FDF2F8","#F0FDF4","#FFF7ED","#F5F3FF","#F0FDFA","#F3F4F6"]
+const CAT_BG=["#EFF6FF","#FFF5F2","#FEFCE8","#ECFEFF","#FDF2F8","#F0FDF4","#FFF7ED","#F5F3FF","#F0FDFA","#F3F4F6"]
 const CAT_PASTEL={
   "Sut mahsulotlari":"linear-gradient(155deg,#D2E1FA 0%,#BED4F6 100%)",
   "Go'sht va kolbasa":"linear-gradient(155deg,#FDD4E8 0%,#FBC0DE 100%)",
@@ -811,7 +811,7 @@ function CatPicker({value,cats,onChange,onReload,canCreate,includeNone,noneLabel
               <button type="button" className={'chip'+(!nPar?' on':'')} onClick={()=>setNPar('')}>🗂 Asosiy</button>
               {tree.roots.slice(0,12).map(r=><button key={r.name} type="button" className={'chip'+(nPar===r.name?' on':'')} onClick={()=>setNPar(nPar===r.name?'':r.name)}>{(EMO[r.name]||'')+' '+cn(r)}</button>)}
             </div>}
-            {err&&<div style={{color:'#BE123C',fontSize:12,fontWeight:700,marginBottom:6}}>{err}</div>}
+            {err&&<div style={{color:'#A52E36',fontSize:12,fontWeight:700,marginBottom:6}}>{err}</div>}
             <button type="button" className="btn s" style={{width:'100%'}} disabled={busy} onClick={createCat}>{busy?'Saqlanmoqda…':'✓ Yaratish va tanlash'}</button>
           </div>)}
       </div>
@@ -876,7 +876,7 @@ function RolePicker({value,customRoles,onSelect,onReload,style}){
           <button key={k} type="button" className={base===k?'on':''} onClick={()=>setBase(k)}>{l}</button>)}
       </div>
       {base==='admin'&&<label className="row" style={{margin:'0 0 8px'}}><span style={{fontSize:12.5}}>📣 Xabar yuborish ruxsati</span><input type="checkbox" checked={cb} onChange={e=>setCb(e.target.checked)}/></label>}
-      {err&&<div style={{color:'#BE123C',fontSize:12,fontWeight:700,marginBottom:6}}>{err}</div>}
+      {err&&<div style={{color:'#A52E36',fontSize:12,fontWeight:700,marginBottom:6}}>{err}</div>}
       <button type="button" className="btn s" style={{width:'100%'}} disabled={busy} onClick={()=>createRole(closeForm,pick)}>{busy?'Saqlanmoqda…':'✓ Rol yaratish va tanlash'}</button>
     </>}
   />
@@ -900,7 +900,7 @@ function WeightSheet({p,cur,close,set,onAdminOpen}){
     :<><div className="gap" style={{marginBottom:10}}>{sumChips.map(x=><button key={x} className={'chip'+(v===x?' on':'')} onClick={()=>setV(x)}>{so(x)}</button>)}</div>
       <input className="in" type="text" inputMode="numeric" value={v||''} onChange={e=>setV(Number(e.target.value.replace(/\D/g,''))||0)}/>
       <div className="m" style={{marginBottom:12}}>≈ {(v/up).toFixed(3)} kg · {t("Minimal")}: <b>{so(minS)}</b>. Tortilgandan so'ng summa biroz o'zgarishi mumkin — o'zgarsa sizdan tasdiq so'raymiz.</div>
-      {v<minS&&<div style={{color:'#BE123C',fontSize:12.5,fontWeight:700,marginTop:-6,marginBottom:10}}>{t("Minimal")}: {so(minS)}</div>}</>}
+      {v<minS&&<div style={{color:'#A52E36',fontSize:12.5,fontWeight:700,marginTop:-6,marginBottom:10}}>{t("Minimal")}: {so(minS)}</div>}</>}
     <div className="gap"><button className="btn" style={{flex:1}} disabled={!g&&v<minS} onClick={()=>set(g?{grams:v}:{sum:v})}>{t("Savatga")}</button>{cur&&<button className="btn g" style={{flex:'0 0 auto',width:'auto'}} onClick={()=>set(null)}>{t("O'chirish")}</button>}</div>
   </div></div>
 }
@@ -1021,9 +1021,9 @@ function Detail({p,d,cart,put,close,onWeight,initMode='view',onReload,onProductU
           </div>
           {days.length>0?<>
             <svg viewBox={`0 0 ${W} ${H}`} className="chart" style={{height:76}}>
-              {area&&<polygon points={area} fill="#E11D4818"/>}
-              {pts.length>1&&<polyline points={line} fill="none" stroke="#E11D48" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round"/>}
-              {pts.map((pt,i)=><circle key={i} cx={pt[0]} cy={pt[1]} r={pts.length===1?4.5:2.8} fill="#E11D48"/>)}
+              {area&&<polygon points={area} fill="#E2545418"/>}
+              {pts.length>1&&<polyline points={line} fill="none" stroke="#E25454" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round"/>}
+              {pts.map((pt,i)=><circle key={i} cx={pt[0]} cy={pt[1]} r={pts.length===1?4.5:2.8} fill="#E25454"/>)}
             </svg>
             <div className="chart-axis">
               <span>{fmt(days[0].d)}</span>
@@ -1033,7 +1033,7 @@ function Detail({p,d,cart,put,close,onWeight,initMode='view',onReload,onProductU
         </div>
 
         <div className="pa-meta">
-          <div className="pa-meta-row"><span>Holat</span><b style={{color:an.product.active?'#059669':'#BE123C'}}>{an.product.active?'✅ Faol':'⛔ Nofaol'}</b></div>
+          <div className="pa-meta-row"><span>Holat</span><b style={{color:an.product.active?'#059669':'#A52E36'}}>{an.product.active?'✅ Faol':'⛔ Nofaol'}</b></div>
           <div className="pa-meta-row"><span>Oila / Guruh</span><b>{an.product.family||'—'}</b></div>
           <div className="pa-meta-row"><span>Shtrixkod</span><b>{an.product.barcode||'—'}</b></div>
           {an.product.stock!=null&&<div className="pa-meta-row"><span>Ombor qoldig'i</span><b>{an.product.stock}</b></div>}
@@ -1326,7 +1326,7 @@ function QuickSubCatBox({parent,onReload,say,close}){
     }catch(er){say&&say(er.message)}
     setBusy(false)
   }
-  return <div className="card" style={{background:'#F8FAFC',borderColor:'#FECDD3',marginBottom:12}}>
+  return <div className="card" style={{background:'#F8FAFC',borderColor:'#FFB29D',marginBottom:12}}>
     <div className="row" style={{margin:'0 0 8px'}}>
       <b style={{fontSize:14}}>➕ «{parent}» ichiga yangi bo'lim</b>
       <button type="button" className="sec-link" onClick={close}>✕</button>
@@ -1609,14 +1609,14 @@ function Cart({d,cart,setCart,act,done,onReload}){
       {(()=>{const past=[...new Set([...loadAddrs(),...d.orders.filter(o=>o.user_id==d.user.telegramId&&o.type==='delivery'&&o.address).map(o=>o.address.trim())])].filter(Boolean).slice(0,5);return past.length>0&&<div className="addr-pick">{past.map(a=><button key={a} type="button" className={'chip'+(addr===a?' on':'')} onClick={()=>setAddr(a)}>📍 {a.length>26?a.slice(0,26)+'…':a}</button>)}</div>})()}
       <textarea className="in" rows={2} placeholder={t("Manzil (ko'cha, uy, mo'ljal)")} value={addr} onChange={e=>setAddr(e.target.value)}/>
       <div className="m">📞 Buyurtmadan keyin administrator telefon orqali bog'lanib tasdiqlaydi.{minT>0&&` Minimal summa: ${so(minT)}.`}{maxKg>0&&` ${t("Maksimal og'irlik")}: ${maxKg} kg.`} {dl.note}</div>
-      {sub<minT&&<div style={{color:'#BE123C',fontSize:13,marginTop:4,fontWeight:600}}>Yana {so(minT-sub)} kerak</div>}
-      {!addrOk&&<div style={{color:'#BE123C',fontSize:13,marginTop:4,fontWeight:600}}>📍 {t("Manzil (ko'cha, uy, mo'ljal)")}ni kiriting</div>}
-      {overKg&&<div style={{color:'#BE123C',fontSize:13,marginTop:4,fontWeight:600}}>⚖️ Yetkazib berish limiti {maxKg} kg (hozir ~{estKg.toFixed(2)} kg). Ba'zi tovarlarni kamaytiring yoki olib ketishni tanlang.</div>}
+      {sub<minT&&<div style={{color:'#A52E36',fontSize:13,marginTop:4,fontWeight:600}}>Yana {so(minT-sub)} kerak</div>}
+      {!addrOk&&<div style={{color:'#A52E36',fontSize:13,marginTop:4,fontWeight:600}}>📍 {t("Manzil (ko'cha, uy, mo'ljal)")}ni kiriting</div>}
+      {overKg&&<div style={{color:'#A52E36',fontSize:13,marginTop:4,fontWeight:600}}>⚖️ Yetkazib berish limiti {maxKg} kg (hozir ~{estKg.toFixed(2)} kg). Ba'zi tovarlarni kamaytiring yoki olib ketishni tanlang.</div>}
     </div>}
 
     {F(d,'orderComment')&&<div className="card"><input className="in" style={{marginBottom:0}} maxLength={300} placeholder={'💬 '+t("Buyurtmaga izoh (ixtiyoriy)")} value={comment} onChange={e=>setComment(e.target.value)}/></div>}
     {closed&&<div className="card closed-banner">🌙 <b>{t("Do'kon hozir yopiq")}</b> · {t("Ish vaqti")}: {d.features?.hours?.from||'08:00'}–{d.features?.hours?.to||'22:00'}</div>}
-    {needPhone&&<div className="card" style={{background:'#FFF7F8',borderColor:'#FECDD3'}}>
+    {needPhone&&<div className="card" style={{background:'#FFF5F2',borderColor:'#FFB29D'}}>
       <h2 style={{marginBottom:4}}>📱 {t("Telefon raqam")}</h2>
       <div className="m" style={{marginBottom:8}}>{t("Bir marta kiritiladi — keyingi buyurtmalarda so'ralmaydi")}</div>
       {tg?.requestContact&&<button type="button" className="btn s" style={{width:'100%',marginBottom:8}} onClick={()=>shareTgPhone(setPhone,onReload)}>📱 {t("Telegramdan raqamni ulashish")}</button>}
@@ -1624,9 +1624,9 @@ function Cart({d,cart,setCart,act,done,onReload}){
     </div>}
 
     <div className="card"><div className="row"><span>{t("Mahsulotlar")}</span><b>{so(sub)}</b></div>
-      {estKg>0&&<div className="row"><span>⚖️ {t("Taxminiy og'irlik")}</span><b style={overKg?{color:'#BE123C'}:undefined}>{estKg.toFixed(2)} kg{type==='delivery'&&maxKg>0?` / max ${maxKg} kg`:''}</b></div>}
-      <div className="row" style={{fontSize:17}}><b>{t("Jami")}</b><b style={{color:'#E11D48'}}>{so(sub)}</b></div>
-      {d.user.cardStatus==='active'&&d.user.cardNumber&&<div className="m" style={{color:'#B91C1C',fontWeight:600}}>💳 {t("Diskont karta")}: {d.user.cardNumber} (2% {t("keshbek")})</div>}
+      {estKg>0&&<div className="row"><span>⚖️ {t("Taxminiy og'irlik")}</span><b style={overKg?{color:'#A52E36'}:undefined}>{estKg.toFixed(2)} kg{type==='delivery'&&maxKg>0?` / max ${maxKg} kg`:''}</b></div>}
+      <div className="row" style={{fontSize:17}}><b>{t("Jami")}</b><b style={{color:'#E25454'}}>{so(sub)}</b></div>
+      {d.user.cardStatus==='active'&&d.user.cardNumber&&<div className="m" style={{color:'#A52E36',fontWeight:600}}>💳 {t("Diskont karta")}: {d.user.cardNumber} (2% {t("keshbek")})</div>}
       {lines.some(l=>l.v.sum)&&<div className="m">⚖️ Og'irlikli tovarlar tortilgach narx o'zgarsa, tasdiqlashingiz so'raladi.</div>}
       {age>0&&<div className="m">{t("🔞 Yosh tasdig'i botda so'raladi.")}</div>}</div>
     <button className="btn" disabled={!ok} onClick={()=>act(async()=>{
@@ -1716,7 +1716,7 @@ function Orders({d,act,onReorder,cart={},setCart,favs=[],toggleFav,onReload,say}
             ?<QtyControl qty={c.qty||0} max={500} variant="soft compact" onChange={n=>setItemVal(i.id,{qty:n})}/>
             :<span className="gap" style={{flexWrap:'nowrap',gap:6}}>
               <button type="button" className="btn s g" onClick={()=>setWsh({item:i,cur:c})}>✎ {removed?t("Tiklash"):so(curSum)}</button>
-              {!removed&&<button type="button" className="btn s g" style={{color:'#BE123C'}} onClick={()=>setItemVal(i.id,{remove:true})}>🗑</button>}
+              {!removed&&<button type="button" className="btn s g" style={{color:'#A52E36'}} onClick={()=>setItemVal(i.id,{remove:true})}>🗑</button>}
             </span>
           ):<span className="m">{so(curSum)}</span>}
         </div>
@@ -1730,7 +1730,7 @@ function Orders({d,act,onReorder,cart={},setCart,favs=[],toggleFav,onReload,say}
         <div className="gap"><button className="btn k" style={{flex:1}} onClick={()=>post(o,'sub-answer',{accept:true},'Tasdiqlandi')}>{t("Roziman")}</button><button className="btn g" style={{flex:1}} onClick={()=>post(o,'sub-answer',{accept:false},'Shunsiz davom etamiz')}>Shunsiz davom</button></div></>}
       <div className="gap" style={{marginTop:6}}>
         {F(d,'orderEdit')&&['new','accepted','preparing'].includes(o.status)&&!o.edit_state&&<button className="btn s g" onClick={()=>post(o,'edit-request',{},"So'rov yuborildi")}>✏️ O'zgartirishni so'rash</button>}
-        {F(d,'orderCancel')&&['new','age_check','confirm_pending','sub_pending'].includes(o.status)&&<button className="btn s g" style={{color:'#BE123C'}} onClick={()=>{if(confirm(t("Buyurtmani bekor qilasizmi?")))post(o,'cancel',{},'Bekor qilindi')}}>✕ {t("Buyurtmani bekor qilish")}</button>}
+        {F(d,'orderCancel')&&['new','age_check','confirm_pending','sub_pending'].includes(o.status)&&<button className="btn s g" style={{color:'#A52E36'}} onClick={()=>{if(confirm(t("Buyurtmani bekor qilasizmi?")))post(o,'cancel',{},'Bekor qilindi')}}>✕ {t("Buyurtmani bekor qilish")}</button>}
         {F(d,'reorder')&&onReorder&&['completed','cancelled'].includes(o.status)&&<button className="btn s g" onClick={()=>onReorder(o)}>🔁 {t("Qayta buyurtma")}</button>}
       </div>
       {o.edit_state==='requested'&&<div className="m">⏳ Administrator ruxsatini kutyapmiz</div>}
@@ -2020,7 +2020,7 @@ function Dash({onNav}){
   const line=pts.map(p=>p.join(',')).join(' ')
   const area=pts.length>1?`${pts[0][0]},${H-12} ${line} ${pts[pts.length-1][0]},${H-12}`:''
   const tot=(s?.byCat||[]).reduce((a,x)=>a+Number(x.s),0)||1
-  const COL=['#E11D48','#F59E0B','#10B981','#3B82F6','#8B5CF6','#6B7280']
+  const COL=['#E25454','#F59E0B','#10B981','#3B82F6','#8B5CF6','#6B7280']
   let acc=0
   const nav=(tb,opts)=>onNav&&onNav(tb,opts)
 
@@ -2046,7 +2046,7 @@ function Dash({onNav}){
         <div className="card kp click" onClick={()=>nav('p',{prodState:'on',prodCat:''})}>
           <span className="kp-go">›</span>
           <span className="ico">📦</span><span className="m">{t("Mahsulotlar")}</span><b>{s.products.total}</b>
-          {s.products.setup>0?<em onClick={e=>{e.stopPropagation();nav('p',{prodState:'setup',prodCat:''})}} style={{color:'#E11D48'}}>{s.products.active} {t("faol")} · 🆕 {s.products.setup}</em>
+          {s.products.setup>0?<em onClick={e=>{e.stopPropagation();nav('p',{prodState:'setup',prodCat:''})}} style={{color:'#E25454'}}>{s.products.active} {t("faol")} · 🆕 {s.products.setup}</em>
             :<em className="muted">{s.products.active} {t("faol")}</em>}
         </div>
       </div>
@@ -2059,9 +2059,9 @@ function Dash({onNav}){
         {days.length>0?<div className="chart-wrap">
           <svg viewBox={`0 0 ${W} ${H}`} className="chart">
             {[0.25,0.5,0.75,1].map(k=><line key={k} x1="12" x2={W-12} y1={H-12-k*(H-28)} y2={H-12-k*(H-28)} stroke="#F3F4F6" strokeWidth="1"/>)}
-            {area&&<polygon points={area} fill="#E11D4816"/>}
-            {pts.length>1&&<polyline points={line} fill="none" stroke="#E11D48" strokeWidth="2.8" strokeLinejoin="round" strokeLinecap="round"/>}
-            {pts.map((p,i)=><circle key={i} cx={p[0]} cy={p[1]} r={pts.length===1?5:3.2} fill="#E11D48"/>)}
+            {area&&<polygon points={area} fill="#E2545416"/>}
+            {pts.length>1&&<polyline points={line} fill="none" stroke="#E25454" strokeWidth="2.8" strokeLinejoin="round" strokeLinecap="round"/>}
+            {pts.map((p,i)=><circle key={i} cx={p[0]} cy={p[1]} r={pts.length===1?5:3.2} fill="#E25454"/>)}
           </svg>
           <div className="chart-axis">
             <span>{s.granularity==='hour'?days[0].d:fmt(days[0].d)}</span>
@@ -2570,7 +2570,7 @@ function Products({d,act,say,onReload,initState,initCat}){
       </div>
     })()}
 
-    {!dept&&<div className="card" style={{background:'linear-gradient(135deg,#FFF1F2,#F0FDF4)',borderColor:'#FECDD3',padding:12}}>
+    {!dept&&<div className="card" style={{background:'linear-gradient(135deg,#FFF5F2,#F0FDF4)',borderColor:'#FFB29D',padding:12}}>
       <div className="row" style={{margin:'0 0 6px'}}>
         <b style={{fontSize:14}}>🪄 Tovarlarni avtomatik bo'limlarga ajratish</b>
         <span className="badge green">30 000 so'm / kg</span>
@@ -2601,7 +2601,7 @@ function Products({d,act,say,onReload,initState,initCat}){
       </div>}
     </div>}
 
-    {!dept&&<div className="card" style={{background:'linear-gradient(135deg,#EFF6FF,#FFF1F2)',borderColor:'#BFDBFE',padding:12}}>
+    {!dept&&<div className="card" style={{background:'linear-gradient(135deg,#EFF6FF,#FFF5F2)',borderColor:'#BFDBFE',padding:12}}>
       <div className="row" style={{margin:'0 0 6px'}}>
         <b style={{fontSize:14}}>🌐 Internetdan tovarlarning o'z rasmini topish</b>
         {imgJob&&<span className={'badge '+(imgJob.running?'green':'blue')}>{imgJob.running?'🟢 Ishlamoqda':`Rasmsiz faol: ${imgJob.missingActive??'…'} ta`}</span>}
@@ -2971,7 +2971,7 @@ function AdminBroadcast({act,say}){
   }
 
   return <>
-    <div className="card" style={{background:'linear-gradient(135deg,#FFF1F2 0%,#FFE4E6 100%)',borderColor:'#FECDD3'}}>
+    <div className="card" style={{background:'linear-gradient(135deg,#FFF5F2 0%,#FFE5DE 100%)',borderColor:'#FFB29D'}}>
       <h2 style={{color:'var(--b7)',marginBottom:4}}>🎬 Telegram bot orqali Video / Rasm yuborish</h2>
       <div className="m" style={{color:'var(--t2)',marginBottom:8}}>
         Katta hajmli HD video, GIF yoki formatlangan yangiliklarni to'g'ridan-to'g'ri bot chatida <b>/broadcast</b> buyrug'i (yoki bot menyusidagi <b>📣 Yangilik / Xabar yuborish</b> tugmasi) orqali yuborish eng qulay va cheklovsiz!
@@ -3115,7 +3115,7 @@ function AdminSecurity({act,say}){
       <div className="pstat"><span>🛡️ To'silgan</span><b>{data.stats.dropped}</b></div>
     </div>
 
-    <div className="card" style={{background:'linear-gradient(135deg,#FFF1F2 0%,#FFE4E6 100%)',borderColor:'#FECDD3'}}>
+    <div className="card" style={{background:'linear-gradient(135deg,#FFF5F2 0%,#FFE5DE 100%)',borderColor:'#FFB29D'}}>
       <h2 style={{color:'var(--b7)',marginBottom:4}}>🛡️ Avtomatik DDoS himoya faol</h2>
       <div className="m" style={{color:'var(--t2)'}}>
         • Mini App: 10 soniyada <b>{data.thresholds.burstBlock}+</b> yoki 1 daqiqada <b>{data.thresholds.minBlock}+</b> so'rov yuborgan ID avtomatik bloklanadi.<br/>
@@ -3157,7 +3157,7 @@ function AdminSecurity({act,say}){
 }
 
 const AL={'order.create':'Buyurtma yaratildi','order.accepted':'Buyurtma qabul qilindi','order.preparing':"Buyurtma yig'ilmoqda",'order.ready':'Buyurtma tayyor','order.completed':'Buyurtma topshirildi','order.cancelled':'Buyurtma bekor qilindi','order.cancelled_by_user':'Mijoz bekor qildi','order.edited':"Mijoz buyurtmani o'zgartirdi",'order.edit_requested':"O'zgartirish so'raldi",'order.edit_allowed':"O'zgartirishga ruxsat",'order.edit_denied':"O'zgartirish rad etildi",'settings.features':'🧩 Funksiyalar boshqaruvi','order.weighed':'Tortib bo\'lindi','order.confirm_price':'Mijoz narxni tasdiqladi','order.reject_price':'Mijoz narxni rad etdi','order.age_confirmed':'Yosh tasdiqlandi','order.age_denied':'Yosh tasdiqlanmadi','product.save':'Mahsulot saqlandi','product.add':"Mahsulot qo'shildi",'product.delete':"Mahsulot o'chirildi",'product.active':"Mahsulot holati o'zgardi",'product.stock':"Ombor qoldig'i o'zgardi",'product.pos':"Tartib raqami o'zgardi",'product.pos.reset':'Tartib avtomatikka qaytdi','products.sync':'📥 POS / CSV sinxronizatsiya','products.auto_organize':"🪄 Tovarlar bo'limlarga ajratildi",'products.auto_images':'🌐 Internetdan tovar rasmlari topildi','ai.product_update':'🤖 AI: mahsulot yangilandi','ai.bulk_update':'🤖 AI: ommaviy yangilash','role.set':'Rol berildi','role.custom_add':"Yangi rol qo'shildi",'role.custom_delete':"Rol o'chirildi",'role.broadcast':'Xabar yuborish ruxsati','role.ai':'🤖 AI yordamchi ruxsati','broadcast.send':'Botda xabar yuborildi','security.autoblock':'🛡️ DDoS avto-blok','security.block':'🚫 ID bloklandi','security.unblock':'🔓 ID blokdan chiqarildi','settings.delivery':'Yetkazish sozlamasi','settings.support':"Qo'llab-quvvatlash sozlamasi",'settings.warehouse':'Ombor tizimi','settings.animation':'Bayram animatsiyasi','category.save':'Kategoriya saqlandi','category.delete':"Kategoriya o'chirildi",'card.apply':'Diskont karta arizasi','card.approve':'Diskont karta biriktirildi','card.reject':'Diskont karta rad etildi','card.bind':'Diskont karta yangilandi','card.remove':'Diskont karta olib tashlandi'}
-const AG=[['all','Hammasi',null,'#6B7280'],['order','📦 Buyurtmalar',/^order\./,'#3B82F6'],['prod','🛍 Mahsulotlar',/^(products?|change|category|ai)\./,'#F59E0B'],['content','🖼 Kontent',/^(content|broadcast)\./,'#10B981'],['user','👤 Foydalanuvchilar',/^(role|card)\./,'#8B5CF6'],['sec','🛡️ Xavfsizlik',/^security\./,'#E11D48'],['set','⚙️ Sozlamalar',/^settings\./,'#6B7280']]
+const AG=[['all','Hammasi',null,'#6B7280'],['order','📦 Buyurtmalar',/^order\./,'#3B82F6'],['prod','🛍 Mahsulotlar',/^(products?|change|category|ai)\./,'#F59E0B'],['content','🖼 Kontent',/^(content|broadcast)\./,'#10B981'],['user','👤 Foydalanuvchilar',/^(role|card)\./,'#8B5CF6'],['sec','🛡️ Xavfsizlik',/^security\./,'#E25454'],['set','⚙️ Sozlamalar',/^settings\./,'#6B7280']]
 
 function Audit(){
   const {t,so}=useLang()
@@ -3408,7 +3408,7 @@ export default function App(){
   }).catch(e=>setErr(e.message)),[])
 
   useEffect(()=>{
-    tg?.ready();tg?.expand();load()
+    tg?.ready();tg?.expand();try{tg?.setHeaderColor?.('#351016');tg?.setBackgroundColor?.('#FAF5F3')}catch{};load()
     const h=setInterval(()=>{if(!document.hidden)load()},30000)
     const onVis=()=>{if(!document.hidden)load()}
     document.addEventListener('visibilitychange',onVis)
